@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kerstbingo</title>
-<meta name="claude:search" content="Vrolijke bingo-app voor een kerstmarkt. De bingoleider vult gedraaide nummers (1-99) in, ziet een bord voor een groot scherm waar je ook nummers kunt toevoegen en kaarten kunt controleren, en genereert liggende bingokaarten met een serienummer. Controleren kan op elke combinatie van horizontale en verticale lijnen of een volle kaart. Kaarten zijn identiek als pdf te downloaden, 4 per A4. Gemaakt voor een samenwerking van Olympus College en 3FM Serious Request, met kleine nagemaakte logo's in de kop, onderaan de pagina en op de kaarten.">
+<meta name="claude:search" content="Vrolijke bingo-app voor een kerstmarkt. De bingoleider vult gedraaide nummers (1-75) in, ziet een bord voor een groot scherm waar je ook nummers kunt toevoegen en kaarten kunt controleren, en genereert liggende bingokaarten met een serienummer. Controleren kan op elke combinatie van horizontale en verticale lijnen of een volle kaart. Kaarten zijn identiek als pdf te downloaden, 4 per A4. Gemaakt voor een samenwerking van Olympus College en 3FM Serious Request, met kleine nagemaakte logo's in de kop, onderaan de pagina en op de kaarten.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -47,9 +47,9 @@ main{max-width:1100px;margin:auto;padding:1rem}
 .big{width:9rem;height:9rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:3.2rem;font-weight:700;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--bc,#b3262d) 55%,#fff),var(--bc,#b3262d) 62%,color-mix(in srgb,var(--bc,#b3262d) 60%,#000));text-shadow:0 1px 3px rgba(0,0,0,.4);box-shadow:0 6px 14px rgba(0,0,0,.25),inset 0 -6px 10px rgba(0,0,0,.2)}
 .mute{color:var(--mute);font-size:.9rem}
 .msg{min-height:1.3rem;color:var(--red);font-size:.9rem}
-.board{display:grid;grid-template-columns:auto repeat(20,1fr);gap:3px}
+.board{display:grid;grid-template-columns:auto repeat(15,1fr);gap:3px}
 .board .L{font-weight:800;color:var(--gold);display:flex;align-items:center;padding-right:.4rem}
-.board .c{background:var(--off);color:var(--offink);border-radius:6px;text-align:center;padding:.3rem 0;font-size:clamp(.5rem,1.6vw,.85rem)}
+.board .c{background:var(--off);color:var(--offink);border-radius:6px;text-align:center;padding:.3rem 0;font-size:clamp(.6rem,2.1vw,1rem)}
 .board .c.on{background:var(--on);color:var(--onink);font-weight:700}
 .board .c.last{outline:3px solid var(--gold)}
 .hist span{display:inline-block;background:var(--off);border-radius:20px;padding:.1rem .6rem;margin:2px}
@@ -90,7 +90,7 @@ body.sc #scherm{display:flex}
 <section id="v-host" class="view act">
  <div class="grid2">
   <div class="card"><h2>Gedraaid nummer invullen </h2>
-   <div class="row"><input id="num" type="number" min="1" max="99" inputmode="numeric" placeholder="Nummer" style="width:8rem"><button class="p" id="add">Toevoegen</button><button id="undo">Ongedaan maken</button></div>
+   <div class="row"><input id="num" type="number" min="1" max="75" inputmode="numeric" placeholder="Nummer" style="width:8rem"><button class="p" id="add">Toevoegen</button><button id="undo">Ongedaan maken</button></div>
    <div class="msg" id="hmsg"></div>
    <div class="row"><div><div class="mute">Laatste nummer</div><div class="big" id="last">–</div></div><div class="mute" id="cnt"></div></div>
    <p><button id="reset">Nieuwe ronde</button></p></div>
@@ -118,7 +118,7 @@ body.sc #scherm{display:flex}
  <div class="top"><div class="big ln" id="slast">–</div>
   <div class="sside"><div class="mute" id="scnt" style="font-size:min(3vh,2.5vw)"></div><div class="hist" id="shist"></div></div>
   <div class="panel"><div class="lights"></div>
-   <div class="row" style="flex-wrap:nowrap"><input id="snum" type="number" min="1" max="99" inputmode="numeric" placeholder="Nummer"><button class="fb g" id="sadd">Toevoegen</button></div>
+   <div class="row" style="flex-wrap:nowrap"><input id="snum" type="number" min="1" max="75" inputmode="numeric" placeholder="Nummer"><button class="fb g" id="sadd">Toevoegen</button></div>
    <div class="msg" id="smsg"></div>
    <button class="fb r" id="sundo">↩ Ongedaan maken</button>
    <div class="row" style="flex-wrap:nowrap"><button class="fb y" id="scheck" style="flex:1">🔔 Kaart controleren</button><button class="fb n" id="bback">Terug</button></div></div></div>
@@ -126,14 +126,14 @@ body.sc #scherm{display:flex}
  <div id="smodal" hidden><div class="mbox"><div class="row" style="justify-content:space-between"><h2>Bingo controleren</h2><button class="fb r" id="mclose">Sluiten</button></div><div id="mslot"></div></div></div>
 </div>
 <script>
-const K='kerstbingo-state',LT='BINGO',MAX=99,COLS=['#d6303a','#2a8a4f','#e0a526','#1d86a6','#8e45a0'],RG=[[1,20],[21,40],[41,60],[61,80],[81,99]];let called=[];
+const K='kerstbingo-state',LT='BINGO',MAX=75,COLS=['#d6303a','#2a8a4f','#e0a526','#1d86a6','#8e45a0'],RG=[[1,15],[16,30],[31,45],[46,60],[61,75]];let called=[];
 const $=id=>document.getElementById(id);
 function save(){try{localStorage.setItem(K,JSON.stringify(called))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(K)||'[]');if(Array.isArray(s))called=s}catch(e){}}
-const ci=n=>Math.min(4,Math.floor((n-1)/20)),letter=n=>LT[ci(n)];
+function load(){try{const s=JSON.parse(localStorage.getItem(K)||'[]');if(Array.isArray(s))called=s.filter(n=>Number.isInteger(n)&&n>=1&&n<=MAX)}catch(e){}}
+const ci=n=>Math.min(4,Math.floor((n-1)/15)),letter=n=>LT[ci(n)];
 function drawBoard(el){el.innerHTML='';const set=new Set(called),l=called[called.length-1];
  for(let r=0;r<5;r++){const L=document.createElement('div');L.className='L';L.textContent=LT[r];el.append(L);
-  for(let i=1;i<=20;i++){const n=r*20+i,c=document.createElement('div');if(n>MAX){el.append(c);continue}
+  for(let i=1;i<=15;i++){const n=r*15+i,c=document.createElement('div');if(n>MAX){el.append(c);continue}
    c.className='c'+(set.has(n)?' on':'')+(n===l?' last':'');c.textContent=n;if(set.has(n))c.style.setProperty('--on',COLS[r]);el.append(c)}}}
 function render(){drawBoard($('board'));drawBoard($('sboard'));
  const l=called[called.length-1],t=l?letter(l)+' '+l:'–';
@@ -226,6 +226,7 @@ function check(){const raw=$('ser').value.toLowerCase().replace(/[^a-z0-9]/g,'')
  res.className='res '+(ok?'ok':'no');res.textContent=ok?'🎉 BINGO! ('+nm+')':'Geen bingo ('+nm+')'}
 $('ser').oninput=check;$('hh').onchange=check;$('vv').onchange=check;$('fullb').onclick=()=>{$('hh').value=5;$('vv').value=5;check()};
 
+
 // kaarten opslaan en laden via cookies (met localStorage als fallback voor lokale bestanden)
 let cur=[],used=new Set();const UK='kerstbingo-used',CK='kerstbingo-cur';
 function setCookie(name,val){
@@ -251,6 +252,7 @@ function renderCards(){
   $('cl').innerHTML=cur.map(n=>toSVG(cardOps(n,null).ops)).join('');
 }
 
+
 try{const u=JSON.parse(localStorage.getItem(UK)||'[]');if(Array.isArray(u))used=new Set(u)}catch(e){}
 const qtyN=()=>Math.min(200,Math.max(1,parseInt($('qty').value,10)||1));
 $('gen').onclick=()=>{const q=qtyN();let pool=[];for(let i=1;i<=MAXN;i++)if(!used.has(i))pool.push(i);
@@ -260,6 +262,7 @@ $('gen').onclick=()=>{const q=qtyN();let pool=[];for(let i=1;i<=MAXN;i++)if(!use
  saveCards(cur);
  cur.forEach(n=>used.add(n));try{localStorage.setItem(UK,JSON.stringify([...used]))}catch(e){}
  $('pmsg').textContent='';renderCards()};
+
 
 // pdf: 4 kaarten per A4, dezelfde tekening als op het scherm
 function makePDF(list){const q=list.length;const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),s=1.45,w=65*s,h=94*s,gx=6,gy=8,ox=(210-2*w-gx)/2,oy=(297-2*h-gy)/2;d.setFont('helvetica','bold');
@@ -289,6 +292,7 @@ $('bback').onclick=()=>{outFS();location.hash='';route()};
 $('scheck').onclick=()=>{$('mslot').appendChild($('chkp'));$('smodal').hidden=false;check();$('ser').focus()};
 $('mclose').onclick=()=>{$('smodal').hidden=true};
 $('ptH').innerHTML=toSVG(chipOps(),'0 0 48 10','pt');$('ptF').innerHTML=toSVG(chipOps(),'0 0 48 10','pt');
+
 
 load();route();render();
 const savedCards=loadCards();
